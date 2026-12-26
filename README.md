@@ -2,8 +2,8 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
 [![Hugging Face](https://img.shields.io/badge/HuggingFace-Qwen3.5--4B--Novel--DeAI--v7.3-yellow)](https://huggingface.co/soiyu/Qwen3.5-4B-Novel-DeAI-v7.3)
-[![Online Studio](https://img.shields.io/badge/在线润稿台-改笔_Gaibi_去AI味润色-2E8B70)](https://aishownow.cn/nair/)
-[![Free Checker](https://img.shields.io/badge/免费AI味检测-4B--JEV_体检工具-2D3432)](https://aishownow.cn/nair/checker.html)
+[![Online Studio](https://img.shields.io/badge/在线润稿台-改笔_Gaibi_去AI味润色-2E8B70)](https://no.aishownow.cn/)
+[![Free Checker](https://img.shields.io/badge/免费AI味检测-4B--JEV_体检工具-2D3432)](https://no.aishownow.cn/checker.html)
 [![Novel Handbook](https://img.shields.io/badge/配套教程-AI实战写网文从0到1-3B82F6)](https://github.com/soiyu/ai-novel-writing-handbook)
 
 由 **改笔（Gaibi）** 开源的 **中文去AI味 / 网文润色 / 保真AI改写** 专训模型与 Clean-Chunk 长章推理工具集（**Apache-2.0 可商用协议**）。基于 **`Qwen/Qwen3.5-4B`** 全投影层（12 类 Attention / Gated DeltaNet / SwiGLU 模块，`r=32, alpha=64`），经 **高重铸 SFT → 反照抄 ORPO → 保真与 On-Policy 蒸馏 ORPO（`v7.3`）** 两阶段偏好对齐训练，专为消除 AI 初稿机器腔、降低 AI 写作痕迹（降AI / 降AI率 / 去AI味润色）而设计。
@@ -12,11 +12,11 @@
   - 全量合并 BF16 权重（`~9.32 GB`），支持 `vLLM` / `SGLang` / `Transformers` 直接部署
   - 独立 PEFT LoRA（`lora/`，`247.76 MB`）
   - **独立 F16 GGUF LoRA（`gguf/Qwen3.5-4B-Novel-DeAI-v7.3-lora-f16.gguf`，仅 `129.9 MB`）**：6GB 显存通过 `llama.cpp` 直挂 `Qwen3.5-4B-Q4_K_M.gguf` 本地运行，RTX 2060 实测 **`43–50 tok/s`**
-- **免部署在线去AI味润色（27B 网文 / 公众号双垂类旗舰模型）**：[改笔（Gaibi）· 在线去AI味润稿台](https://aishownow.cn/nair/)（覆盖 **网文小说润色** 与 **微信公众号/自媒体去AI味润色**，注册即赠 100 体验积分，约可免费试改 1 万字）
-- **免登录免费中文 AI味检测器（自研 `MiniZhuque-4B-JEV` 双域裁判引擎）**：[改笔免费 AI 味体检工具](https://aishownow.cn/nair/checker.html)
+- **免部署在线去AI味润色（27B 网文 / 公众号双垂类旗舰模型）**：[改笔（Gaibi）· 在线去AI味润稿台](https://no.aishownow.cn/)（覆盖 **网文小说润色** 与 **微信公众号/自媒体去AI味润色**，注册即赠 100 体验积分，约可免费试改 1 万字）
+- **免登录免费中文 AI味检测器（自研 `MiniZhuque-4B-JEV` 双域裁判引擎）**：[改笔免费 AI 味体检工具](https://no.aishownow.cn/checker.html)
 - **配套开源写作教程**：[《AI 实战写网文：从 0 到 1》开源实战手册（`soiyu/ai-novel-writing-handbook`）](https://github.com/soiyu/ai-novel-writing-handbook)
 
-> **English Summary**: **Gaibi (改笔) · Qwen3.5-Novel-DeAI** is an open-source Apache-2.0 Chinese text humanizer & webnovel de-AI rewriting model (`Qwen/Qwen3.5-4B`, SFT + two-stage ORPO `v7.3`) paired with a zero-dependency Clean-Chunk long-chapter toolkit. Ships with a **129.9 MB F16 GGUF LoRA** achieving **43–50 tok/s on 6GB VRAM** via `llama.cpp`, `86.52%` human rate and `50/50 (100%)` entity retention on our 10-chapter cross-genre benchmark. Hosted 27B Webnovel & WeChat polishing studio + free 4B-JEV AI detector: [Gaibi (改笔)](https://aishownow.cn/nair/).
+> **English Summary**: **Gaibi (改笔) · Qwen3.5-Novel-DeAI** is an open-source Apache-2.0 Chinese text humanizer & webnovel de-AI rewriting model (`Qwen/Qwen3.5-4B`, SFT + two-stage ORPO `v7.3`) paired with a zero-dependency Clean-Chunk long-chapter toolkit. Ships with a **129.9 MB F16 GGUF LoRA** achieving **43–50 tok/s on 6GB VRAM** via `llama.cpp`, `86.52%` human rate and `50/50 (100%)` entity retention on our 10-chapter cross-genre benchmark. Hosted 27B Webnovel & WeChat polishing studio + free 4B-JEV AI detector: [Gaibi (改笔)](https://no.aishownow.cn/).
 
 ---
 
@@ -31,7 +31,7 @@
 
 ## 改前 vs 改后实景对照
 
-> 下方对比取自合成网游开荒基准样本（可直接在 [改笔免费 4B-JEV 检测器](https://aishownow.cn/nair/checker.html) 复测，改后段实测综合 AI 风险仅 **1.3%**，人类特征 **100%**）：
+> 下方对比取自合成网游开荒基准样本（可直接在 [改笔免费 4B-JEV 检测器](https://no.aishownow.cn/checker.html) 复测，改后段实测综合 AI 风险仅 **1.3%**，人类特征 **100%**）：
 
 | 原始 AI 初稿（工整短句与机器节奏明显） | 去 AI 味精修成稿（人物、血线、冷却时间等数值零丢失） |
 |---|---|
@@ -153,8 +153,8 @@ python -m unittest discover -s tests -v
 
 **Q2：适合哪些 AI 初稿与创作场景？**
 - **网文 / 小说去AI味润色（本地 4B 开源版 + 在线 27B 旗舰版）**：适合起点、番茄、晋江、短篇故事、短剧剧本等 AI 辅助初稿（DeepSeek / Claude / GPT / Gemini 生成稿）的保真精修、降AI痕与口语化润色。
-- **微信公众号 / 自媒体文章去AI味润色（在线 27B 旗舰版）**：如需在去AI味的同时原位保留 Markdown 小标题、加粗、列表、引用块、Emoji 与关键数据，可直接使用 [改笔在线润稿台](https://aishownow.cn/nair/) 的公众号专训模型。
-- **免费 AI 味检测与改后核验**：可直接用免登录的 [改笔 4B-JEV 中文 AI 味检测器](https://aishownow.cn/nair/checker.html) 对比润色前后的段落风险分数。
+- **微信公众号 / 自媒体文章去AI味润色（在线 27B 旗舰版）**：如需在去AI味的同时原位保留 Markdown 小标题、加粗、列表、引用块、Emoji 与关键数据，可直接使用 [改笔在线润稿台](https://no.aishownow.cn/) 的公众号专训模型。
+- **免费 AI 味检测与改后核验**：可直接用免登录的 [改笔 4B-JEV 中文 AI 味检测器](https://no.aishownow.cn/checker.html) 对比润色前后的段落风险分数。
 
 **Q3：本地部署最低需要什么配置？**
 - 消费级 **6GB 显存**（如 RTX 2060 / 3060 / 4060）即可通过 `llama.cpp` 加载 `Qwen3.5-4B-Q4_K_M.gguf` + `129.9 MB` 独立 GGUF LoRA，离线免费跑出 `43–50 tok/s`；高并发场景可用 `vLLM` / `SGLang` 直接拉取 Hugging Face 全量 BF16 权重。
@@ -165,9 +165,9 @@ python -m unittest discover -s tests -v
 
 如果不想折腾本地显卡与推理环境，或者需要处理 **微信公众号专栏 / 自媒体文章去AI味润色（原位保留 Markdown / 小标题 / 加粗 / 引用块 / Emoji 与数据）**：
 
-- **改笔在线去AI味润稿台（Qwen3.5-27B 网文 & 公众号双垂类旗舰模型）**：https://aishownow.cn/nair/
-- **改笔免费中文 AI 味检测器（MiniZhuque-4B-JEV 双域裁判引擎）**：https://aishownow.cn/nair/checker.html
-- **中文去AI味实战指南与 50 个高频 AI 套话自查表**：https://aishownow.cn/nair/guides/
+- **改笔在线去AI味润稿台（Qwen3.5-27B 网文 & 公众号双垂类旗舰模型）**：https://no.aishownow.cn/
+- **改笔免费中文 AI 味检测器（MiniZhuque-4B-JEV 双域裁判引擎）**：https://no.aishownow.cn/checker.html
+- **中文去AI味实战指南与 50 个高频 AI 套话自查表**：https://no.aishownow.cn/guides/
 - **配套教程仓库（《AI 实战写网文：从 0 到 1》）**：https://github.com/soiyu/ai-novel-writing-handbook
 - **开源作者交流 QQ 群**：`1125224586`（备注 `GitHub`）
 
