@@ -11,7 +11,8 @@
 - **开源模型权重与 GGUF 下载**：[Hugging Face · `soiyu/Qwen3.5-4B-Novel-DeAI-v7.3`](https://huggingface.co/soiyu/Qwen3.5-4B-Novel-DeAI-v7.3)
   - 全量合并 BF16 权重（`~9.32 GB`），支持 `vLLM` / `SGLang` / `Transformers` 直接部署
   - 独立 PEFT LoRA（`lora/`，`247.76 MB`）
-  - **独立 F16 GGUF LoRA（`gguf/Qwen3.5-4B-Novel-DeAI-v7.3-lora-f16.gguf`，仅 `129.9 MB`）**：6GB 显存通过 `llama.cpp` 直挂 `Qwen3.5-4B-Q4_K_M.gguf` 本地运行，RTX 2060 实测 **`43–50 tok/s`**
+  - **独立 F16 GGUF LoRA（仅 `129.9 MB`，[轻量 GGUF 专用仓 `soiyu/Gaibi-Qwen3.5-4B-DeAI-Humanizer-GGUF`](https://huggingface.co/soiyu/Gaibi-Qwen3.5-4B-DeAI-Humanizer-GGUF)）**：6GB 显存通过 `llama.cpp` 直挂 `Qwen3.5-4B-Q4_K_M.gguf` 本地运行，RTX 2060 实测 **`43–50 tok/s`**
+- **Hugging Face 在线交互体验 Space（高频 AI 套话自检 + 效果对照）**：[HF Space · `soiyu/gaibi-chinese-deai-humanizer`](https://huggingface.co/spaces/soiyu/gaibi-chinese-deai-humanizer)
 - **免部署在线去AI味润色（27B 网文 / 公众号双垂类旗舰模型）**：[改笔（Gaibi）· 在线去AI味润稿台](https://no.aishownow.cn/)（覆盖 **网文小说润色** 与 **微信公众号/自媒体去AI味润色**，注册即赠 100 体验积分，约可免费试改 1 万字）
 - **免登录免费中文 AI味检测器（自研 `MiniZhuque-4B-JEV` 双域裁判引擎）**：[改笔免费 AI 味体检工具](https://no.aishownow.cn/checker.html)
 - **配套开源写作教程**：[《AI 实战写网文：从 0 到 1》开源实战手册（`soiyu/ai-novel-writing-handbook`）](https://github.com/soiyu/ai-novel-writing-handbook)
