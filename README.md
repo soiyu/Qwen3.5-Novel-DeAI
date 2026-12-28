@@ -2,17 +2,19 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
 [![Hugging Face](https://img.shields.io/badge/HuggingFace-Qwen3.5--4B--Novel--DeAI--v7.3-yellow)](https://huggingface.co/soiyu/Qwen3.5-4B-Novel-DeAI-v7.3)
+[![ModelScope](https://img.shields.io/badge/ModelScope_国内高速-Qwen3.5--4B--DeAI-624AFF)](https://www.modelscope.cn/models/soiyu6688/Qwen3.5-4B-Novel-DeAI-v7.3)
+[![ModelScope Studio](https://img.shields.io/badge/魔搭在线创空间-套话标红与句长心电图-7C3AED)](https://www.modelscope.cn/studios/soiyu6688/chinese-ai-cliche-detector)
 [![Online Studio](https://img.shields.io/badge/在线润稿台-改笔_Gaibi_去AI味润色-2E8B70)](https://no.aishownow.cn/)
 [![Free Checker](https://img.shields.io/badge/免费AI味检测-4B--JEV_体检工具-2D3432)](https://no.aishownow.cn/checker.html)
 [![Novel Handbook](https://img.shields.io/badge/配套教程-AI实战写网文从0到1-3B82F6)](https://github.com/soiyu/ai-novel-writing-handbook)
 
 由 **改笔（Gaibi）** 开源的 **中文去AI味 / 网文润色 / 保真AI改写** 专训模型与 Clean-Chunk 长章推理工具集（**Apache-2.0 可商用协议**）。基于 **`Qwen/Qwen3.5-4B`** 全投影层（12 类 Attention / Gated DeltaNet / SwiGLU 模块，`r=32, alpha=64`），经 **高重铸 SFT → 反照抄 ORPO → 保真与 On-Policy 蒸馏 ORPO（`v7.3`）** 两阶段偏好对齐训练，专为消除 AI 初稿机器腔、降低 AI 写作痕迹（降AI / 降AI率 / 去AI味润色）而设计。
 
-- **开源模型权重与 GGUF 下载**：[Hugging Face · `soiyu/Qwen3.5-4B-Novel-DeAI-v7.3`](https://huggingface.co/soiyu/Qwen3.5-4B-Novel-DeAI-v7.3)
+- **开源模型权重与 GGUF 下载**：[Hugging Face · `soiyu/Qwen3.5-4B-Novel-DeAI-v7.3`](https://huggingface.co/soiyu/Qwen3.5-4B-Novel-DeAI-v7.3) ｜ **[魔搭 ModelScope 国内免梯高速下载 · `soiyu6688/Qwen3.5-4B-Novel-DeAI-v7.3`](https://www.modelscope.cn/models/soiyu6688/Qwen3.5-4B-Novel-DeAI-v7.3)**
   - 全量合并 BF16 权重（`~9.32 GB`），支持 `vLLM` / `SGLang` / `Transformers` 直接部署
   - 独立 PEFT LoRA（`lora/`，`247.76 MB`）
   - **独立 F16 GGUF LoRA（仅 `129.9 MB`，[轻量 GGUF 专用仓 `soiyu/Gaibi-Qwen3.5-4B-DeAI-Humanizer-GGUF`](https://huggingface.co/soiyu/Gaibi-Qwen3.5-4B-DeAI-Humanizer-GGUF)）**：6GB 显存通过 `llama.cpp` 直挂 `Qwen3.5-4B-Q4_K_M.gguf` 本地运行，RTX 2060 实测 **`43–50 tok/s`**
-- **Hugging Face 在线交互体验 Space（高频 AI 套话自检 + 效果对照）**：[HF Space · `soiyu/gaibi-chinese-deai-humanizer`](https://huggingface.co/spaces/soiyu/gaibi-chinese-deai-humanizer)
+- **在线交互体验 Space（高频 AI 套话自检 + 句长心电图）**：[魔搭国内免梯创空间 · `soiyu6688/chinese-ai-cliche-detector`](https://www.modelscope.cn/studios/soiyu6688/chinese-ai-cliche-detector) ｜ [HF Space · `soiyu/gaibi-chinese-deai-humanizer`](https://huggingface.co/spaces/soiyu/gaibi-chinese-deai-humanizer)
 - **免部署在线去AI味润色（27B 网文 / 公众号双垂类旗舰模型）**：[改笔（Gaibi）· 在线去AI味润稿台](https://no.aishownow.cn/)（覆盖 **网文小说润色** 与 **微信公众号/自媒体去AI味润色**，注册即赠 100 体验积分，约可免费试改 1 万字）
 - **免登录免费中文 AI味检测器（自研 `MiniZhuque-4B-JEV` 双域裁判引擎）**：[改笔免费 AI 味体检工具](https://no.aishownow.cn/checker.html)
 - **配套开源写作教程**：[《AI 实战写网文：从 0 到 1》开源实战手册（`soiyu/ai-novel-writing-handbook`）](https://github.com/soiyu/ai-novel-writing-handbook)
